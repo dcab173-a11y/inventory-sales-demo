@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Interactive inventory and sales management portfolio demonstration. Fictional products, local-only data.">
+  <title>Stock Ledger | Inventory & Sales Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <aside class="sidebar" aria-label="Application navigation">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">SL</span><span>stock<span class="brand-accent">ledger</span><small>Inventory & sales</small></span></a>
+    <nav class="nav" aria-label="Views">
+      <span class="eyebrow nav-label">WORKSPACE</span>
+      <button data-view="overview" aria-current="page"><span aria-hidden="true" class="nav-symbol">▤</span> Overview</button>
+      <button data-view="inventory"><span aria-hidden="true" class="nav-symbol">▦</span> Inventory</button>
+      <button data-view="sales"><span aria-hidden="true" class="nav-symbol">＋</span> Record sale</button>
+      <button data-view="counts"><span aria-hidden="true" class="nav-symbol">⇄</span> Stock movements</button>
+      <button data-view="activity"><span aria-hidden="true" class="nav-symbol">◷</span> History & exports</button>
+    </nav>
+    <div class="workspace-note"><span class="status-dot"></span><strong>Demo workspace</strong><small>Fictional records • local storage</small><button class="reset" id="reset-demo">Reset sample data</button></div>
+  </aside>
+
+  <main id="main">
+    <header class="topbar">
+      <p class="breadcrumb"><span>Operations</span><span aria-hidden="true">/</span><strong id="breadcrumb">Overview</strong></p>
+      <div class="header-right"><span id="date-label"></span><span class="avatar" title="Fictional demo operator" aria-label="Fictional demo operator">OP</span></div>
+    </header>
+    <div id="storage-notice" class="storage-notice" hidden>Local storage is unavailable. Changes apply to this session only.</div>
+    <div id="view" class="content"></div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="ledger.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
